@@ -1,0 +1,88 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.game-board {
+    width: 1000%;
+    height: 500px;
+    border-bottom: 15px solid rgb(35, 160, 35);
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(#87CEEB 85%, rgb(35, 160, 35) 85%);
+}
+.pipe {
+    position: absolute;
+    bottom: 0;
+    width: 100px;
+    /* VELOCIDADE BEM MAIS LENTA (TUTORIAL): 
+      Agora você terá muito tempo para reagir. 
+    */
+    animation: pipe-animation 5.5s linear infinite; 
+    z-index: 1;
+}
+.sonic {
+    width: 150px;
+    position: absolute;
+    bottom: 0;
+    z-index: 2;
+
+}
+
+.jump{
+    animation: jump 500ms ease-out;
+
+}
+
+.clouds {
+    position: absolute;
+    width: 380px;
+    /* A animação agora é mais longa para um movimento suave */
+    animation: clouds-animation 5s linear infinite;
+}
+
+/* A segunda nuvem começa a animação na metade do tempo! */
+#clouds-2 {
+    animation-delay: -10s; /* Este é o truque! */
+}
+
+
+@keyframes pipe-animation{
+ from {
+        right: -80px;
+    }
+    to {
+        right: 100%;
+    }
+}
+
+@keyframes jump {
+   0% {
+        bottom: 0;
+    }
+    40% {
+        bottom: 160px;
+    }
+    50% {
+        /* PULO MAIS ALTO: Para passar por cima do cano com mais segurança. */
+        bottom: 190px;
+    }
+    60% {
+        bottom: 160px;
+    }
+    100% {
+        bottom: 0;
+    }
+}
+
+@keyframes clouds-animation{
+ from {
+        right: -380px; /* Antes era -550px */
+    }
+    to {
+        right: 100%;
+    }
+}
+
